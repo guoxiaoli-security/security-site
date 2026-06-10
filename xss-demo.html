@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS模拟演示 - 安全哨兵</title>
+    <style>
+        * { margin:0; padding:0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #e9eff5; }
+        .navbar { background: rgba(10,43,62,0.92); backdrop-filter: blur(12px); padding:0.8rem 2rem; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; }
+        .logo { color:#00d4aa; font-size:1.6rem; }
+        .nav-links { display:flex; gap:2rem; list-style:none; }
+        .nav-links a { color:white; text-decoration:none; }
+        .container { max-width: 900px; margin: 2rem auto; background: rgba(255,255,255,0.95); border-radius: 32px; padding: 2rem; }
+        .demo-area { background: #f8f9fa; padding: 1rem; border-radius: 16px; margin: 1rem 0; }
+        .comment-box { margin: 1rem 0; }
+        .comment-input { width: 100%; padding: 0.8rem; border-radius: 40px; border:1px solid #ccc; }
+        button { background: #0a2b3e; color:white; border:none; padding:0.6rem 1.2rem; border-radius: 40px; cursor:pointer; margin-top:0.5rem; }
+        .comment-list { margin-top: 1rem; border-top: 1px solid #ccc; padding-top: 1rem; }
+        .comment-item { background: white; padding: 0.8rem; margin: 0.5rem 0; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .warning { color: #d9534f; background:#ffe6e6; padding:0.8rem; border-radius: 12px; margin:1rem 0; }
+        footer { background: rgba(10,43,62,0.9); color:#ccc; text-align:center; padding:1rem; margin-top:2rem; }
+        .safe-mode { background: #d4edda; padding: 0.8rem; border-radius: 12px; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">🛡️ 安全哨兵</div>
+    <ul class="nav-links"><li><a href="index.html">首页</a></li></ul>
+</div>
+<div class="container">
+    <h1>💬 XSS模拟演示（存储型）</h1>
+    <p>下面是一个<strong>模拟留言板</strong>，<span style="color:#d9534f;">未做任何过滤</span>。尝试输入：<code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code> 或其他HTML标签。</p>
+    <div class="demo-area">
+        <div class="comment-box">
+            <textarea id="commentInput" class="comment-input" rows="2" placeholder="输入留言..."></textarea>
+            <button id="postBtn">发表留言</button>
+        </div>
+        <div class="comment-list" id="commentList">
+            <div class="comment-item"><strong>游客1：</strong> 这个网站不错！</div>
+            <div class="comment-item"><strong>游客2：</strong> 学习网络安全很有意义。</div>
+        </div>
+    </div>
+    <div class="warning" id="warningMsg"></div>
+    <div class="safe-mode">
+        <strong>✅ 防御后效果预览：</strong> 如果对留言内容进行HTML转义，则恶意代码会变成纯文本而不会执行。<br>
+        <button id="toggleSafe">切换到防御模式（仅演示）</button>
+        <span id="modeStatus" style="margin-left:1rem;">当前：<strong style="color:#d9534f;">不安全模式</strong></span>
+    </div>
+</div>
+<footer><p>© 2025 安全哨兵 · XSS模拟演示 | 请勿用于非法用途</p></footer>
+<script>
+    let safeMode = false;
+    const commentList = document.getElementById('commentList');
+    const commentInput = document.getElementById('commentInput');
+    const postBtn = document.getElementById('postBtn');
+    const warningMsg = document.getElementById('warningMsg');
+    const modeStatusSpan = document.querySelector('#modeStatus strong');
+    const toggleBtn = document.getElementById('toggleSafe');
+
+    // 简单的HTML转义函数
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function addComment(content) {
+        let displayContent = content;
+        if (safeMode) {
+            displayContent = escapeHtml(content);
+        }
+        const newDiv = document.createElement('div');
+        newDiv.className = 'comment-item';
+        newDiv.innerHTML = `<strong>访客：</strong> ${displayContent}`;
+        commentList.appendChild(newDiv);
+        // 如果是不安全模式且内容包含脚本，显示警告
+        if (!safeMode && (content.includes('<script') || content.includes('alert'))) {
+            warningMsg.innerHTML = '⚠️ 警告：如果这是真实环境，恶意脚本已经执行！攻击者可窃取你的Cookie。防御模式下会被转义。';
+        } else {
+            warningMsg.innerHTML = '';
+        }
+    }
+
+    postBtn.addEventListener('click', () => {
+        let text = commentInput.value.trim();
+        if (text === '') return;
+        addComment(text);
+        commentInput.value = '';
+        // 模拟不安全模式下执行脚本（仅弹窗演示，不真执行危险操作）
+        if (!safeMode && text.includes('<script')) {
+            setTimeout(() => {
+                alert('[模拟攻击] 如果这是真实XSS漏洞，你的会话已被窃取！');
+            }, 100);
+        }
+    });
+
+    toggleBtn.addEventListener('click', () => {
+        safeMode = !safeMode;
+        if (safeMode) {
+            modeStatusSpan.innerText = '防御模式（转义HTML）';
+            modeStatusSpan.style.color = '#2c7a4d';
+            warningMsg.innerHTML = '✅ 防御模式已启用，恶意代码将被转义为纯文本。';
+        } else {
+            modeStatusSpan.innerText = '不安全模式';
+            modeStatusSpan.style.color = '#d9534f';
+            warningMsg.innerHTML = '⚠️ 当前为不安全模式，可尝试输入 <script>alert("xss")</script>';
+        }
+    });
+</script>
+</body>
+</html>

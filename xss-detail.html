@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS攻击详解 - 安全哨兵</title>
+    <style>
+        /* 复用首页样式，增加文章内容样式 */
+        * { margin:0; padding:0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: #e9eff5;
+            /* 背景图可选 */
+            color: #1a2a3a;
+        }
+        .navbar { /* 与首页相同，略... 实际使用时复制首页的导航样式 */ 
+            background: rgba(10,43,62,0.92); backdrop-filter: blur(12px); padding:0.8rem 2rem; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100;
+        }
+        .logo { color:#00d4aa; font-size:1.6rem; font-weight:bold; }
+        .nav-links { display:flex; gap:2rem; list-style:none; }
+        .nav-links a { color:white; text-decoration:none; font-weight:500; }
+        .nav-links a:hover { color:#00d4aa; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; background: rgba(255,255,255,0.92); border-radius: 32px; backdrop-filter: blur(4px); padding: 2rem; }
+        h1 { color:#0a2b3e; margin-bottom: 1rem; }
+        h2 { margin: 1.5rem 0 0.8rem; color:#1b4f6e; }
+        p { line-height: 1.7; margin-bottom: 1rem; }
+        code { background: #eee; padding: 0.2rem 0.4rem; border-radius: 6px; font-family: monospace; }
+        .back-btn { display: inline-block; margin-top: 2rem; background: #0a2b3e; color: white; padding: 0.6rem 1.2rem; border-radius: 40px; text-decoration: none; }
+        .back-btn:hover { background: #00d4aa; color: #0a2b3e; }
+        footer { background: rgba(10,43,62,0.9); color:#ccc; text-align:center; padding:1.5rem; margin-top:2rem; }
+        @media (max-width:768px){ .navbar { flex-direction:column; gap:0.8rem; } }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">🛡️ 安全哨兵</div>
+    <ul class="nav-links"><li><a href="index.html">首页</a></li><li><a href="#">常见攻击</a></li><li><a href="#">密码安全</a></li><li><a href="#">钓鱼识别</a></li><li><a href="#">安全工具</a></li></ul>
+</div>
+<div class="container">
+    <h1>🔐 什么是XSS攻击？</h1>
+    <p><strong>跨站脚本攻击（Cross-Site Scripting, XSS）</strong> 是OWASP Top 10中最常见的Web安全漏洞之一。攻击者将恶意脚本注入到看似可信赖的网站中，当其他用户浏览时，脚本会在其浏览器中执行。</p>
+    <h2>XSS攻击的危害</h2>
+    <p>窃取Cookie、会话令牌、劫持用户账户、篡改页面内容、发起钓鱼攻击等。</p>
+    <h2>常见类型</h2>
+    <ul style="margin-left:1.5rem; margin-bottom:1rem;"><li><strong>反射型XSS</strong>：恶意脚本通过URL参数反射回来。</li><li><strong>存储型XSS</strong>：脚本永久存储在服务器上（如留言板）。</li><li><strong>DOM型XSS</strong>：基于DOM的漏洞。</li></ul>
+    <h2>如何防御？</h2>
+    <p>✅ 对用户输入进行严格的转义（HTML实体编码）<br>✅ 使用Content Security Policy (CSP)<br>✅ 使用安全的框架（React/Vue自动转义）<br>✅ 设置Cookie的HttpOnly属性</p>
+    <a href="index.html" class="back-btn">← 返回首页</a>
+</div>
+<footer><p>© 2025 安全哨兵 · 网络安全科普站</p></footer>
+</body>
+</html>

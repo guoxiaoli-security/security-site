@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>钓鱼网站识别 - 安全哨兵</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 页面特有样式 */
+        .example-box {
+            background: #f8f9fa;
+            border-left: 4px solid #d9534f;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 12px;
+        }
+        .url-compare {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .url-card {
+            flex: 1;
+            background: white;
+            padding: 0.8rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .bad-url { color: #d9534f; font-weight: bold; }
+        .good-url { color: #5cb85c; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">🛡️ 安全哨兵</div>
+    <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="xss-detail.html">XSS攻击</a></li>
+        <li><a href="phishing-detail.html">钓鱼识别</a></li>
+        <li><a href="weakpassword-detail.html">弱密码</a></li>
+        <li><a href="xss-demo.html">XSS演示</a></li>
+        <li><a href="sql-demo.html">SQL演示</a></li>
+    </ul>
+</div>
+<div class="container">
+    <div class="content-card">
+        <h1>🎣 钓鱼网站识别完全指南</h1>
+        <p><strong>钓鱼网站</strong>是指伪装成正规网站（如银行、电商、社交平台）的恶意站点，目的是窃取用户的账号、密码、银行卡信息等敏感数据。</p>
+        
+        <h2>常见钓鱼手法</h2>
+        <ul>
+            <li><strong>假冒邮件/短信</strong>：冒充官方发送“账户异常”、“中奖”等链接。</li>
+            <li><strong>域名欺骗</strong>：使用相似域名，如 <code>rnicrosoft.com</code> 冒充 <code>microsoft.com</code>。</li>
+            <li><strong>页面克隆</strong>：完全复制目标网站界面，但提交信息指向攻击者服务器。</li>
+            <li><strong>弹窗钓鱼</strong>：在真实网站中弹出假冒登录窗口。</li>
+        </ul>
+
+        <h2>如何识别钓鱼网站？</h2>
+        <div class="example-box">
+            <p>✅ <strong>五大识别技巧</strong></p>
+            <ol>
+                <li><strong>检查域名</strong>：仔细看网址是否与官方完全一致（例如：<code>www.paypal.com</code> 而不是 <code>www.paypa1.com</code>）。</li>
+                <li><strong>查看HTTPS</strong>：正规网站应使用HTTPS，且证书信息匹配（点击锁形图标查看）。</li>
+                <li><strong>警惕急迫语气</strong>：“立即操作否则账户关闭”是典型钓鱼话术。</li>
+                <li><strong>不点陌生链接</strong>：手动输入官方网站地址，不要通过邮件或短信中的链接访问。</li>
+                <li><strong>观察页面质量</strong>：钓鱼网站常有拼写错误、排版粗糙。</li>
+            </ol>
+        </div>
+
+        <h2>真实案例对比</h2>
+        <div class="url-compare">
+            <div class="url-card">
+                <p><span class="bad-url">❌ 钓鱼URL</span><br>
+                <code>http://taobao.com.secure-login.xyz/login</code><br>
+                看似包含“taobao”，但主域名是 <code>secure-login.xyz</code>。</p>
+            </div>
+            <div class="url-card">
+                <p><span class="good-url">✅ 真实URL</span><br>
+                <code>https://www.taobao.com</code><br>
+                域名为 <code>taobao.com</code>，使用HTTPS。</p>
+            </div>
+        </div>
+
+        <h2>如果不小心输入了信息怎么办？</h2>
+        <p>立即修改相关账号密码，开启双重验证，联系官方客服，并检查账户是否有异常交易。建议使用密码管理器避免在钓鱼网站自动填充密码。</p>
+
+        <a href="index.html" class="btn-back">← 返回首页</a>
+    </div>
+</div>
+<footer>
+    <p>© 2025 安全哨兵 · 网络安全科普站 | 学习交流使用</p>
+</footer>
+</body>
+</html>
